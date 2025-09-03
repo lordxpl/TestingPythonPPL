@@ -54,5 +54,34 @@ class TestBookManager(unittest.TestCase):
         self.assertIn(book1, all_books)
         self.assertIn(book2, all_books)
 
+    def test_add_book_fail(self):
+        """Sengaja gagal: jumlah buku salah"""
+        book = Book("Pemrograman", "Andi", 2020)
+        self.book_manager.add_book(book)
+        # Harusnya 1, tapi kita sengaja tes 2
+        self.assertEqual(2, self.book_manager.get_book_count())
+    
+    def test_remove_existing_book_fail(self):
+        """Sengaja gagal: hasil hapus dibalik"""
+        book = Book("Basis Data", "Erlangga", 2021)
+        self.book_manager.add_book(book)
+        removed = self.book_manager.remove_book("Basis Data")
+        # Harusnya True, tapi kita paksa cek False
+        self.assertFalse(removed)
+    def test_find_books_by_author_fail(self):
+        """Sengaja gagal: jumlah buku oleh author salah"""
+        book1 = Book("Python Dasar", "Andi", 2020)
+        book2 = Book("Pemrograman Lanjut", "Andi", 2021)
+
+        self.book_manager.add_book(book1)
+        self.book_manager.add_book(book2)
+
+        books_by_andi = self.book_manager.find_books_by_author("Andi")
+        # Harusnya 2, tapi kita tes 3
+        self.assertEqual(3, len(books_by_andi))
+
+
+
+
 if __name__ == '__main__':
     unittest.main()
